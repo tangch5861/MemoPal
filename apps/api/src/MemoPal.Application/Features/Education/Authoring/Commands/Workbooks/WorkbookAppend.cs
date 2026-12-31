@@ -46,7 +46,7 @@ internal static class WorkbookAppend
             return new(course.Id, true);
         }
 
-        var unit = new EducationCourseUnit { CourseId = course.Id, Position = units[^1].Position + 1, Title = target.Unit };
+        var unit = new EducationCourseUnit { CourseId = course.Id, Position = units.Count == 0 ? 1 : units[^1].Position + 1, Title = target.Unit };
         db.EducationCourseUnits.Add(unit);
         var now = DateTime.UtcNow;
         for (var i = 0; i < book.Units.Count; i++)
@@ -109,3 +109,4 @@ internal static class WorkbookAppend
         }
     }
 }
+
