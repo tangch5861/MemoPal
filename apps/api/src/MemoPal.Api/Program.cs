@@ -156,6 +156,7 @@ builder.Services.AddScoped<MemoPal.Application.Features.Education.Authoring.IWor
         services.GetRequiredService<MemoPal.Infrastructure.Persistence.AppDbContext>(),
         MemoPal.Api.Controllers.SchoolPictures.All.Select(p => p.Key).ToHashSet()));
 var workbookUat = builder.Environment.IsEnvironment("UAT");
+builder.Services.AddScoped<MemoPal.Application.Features.Education.Authoring.IContentAssets, MemoPal.Infrastructure.Persistence.ContentAssets>();
 builder.Services.AddScoped(sp => new MemoPal.Infrastructure.Persistence.WorkbookQueue(
     sp.GetRequiredService<MemoPal.Infrastructure.Persistence.AppDbContext>(), workbookUat));
 builder.Services.AddScoped<IWorkbookQueue>(sp => sp.GetRequiredService<MemoPal.Infrastructure.Persistence.WorkbookQueue>());
@@ -296,3 +297,4 @@ if (adminBootstrapOptions.Enabled ||
 }
 
 app.Run();
+
